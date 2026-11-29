@@ -374,7 +374,7 @@ export function mountStudio(root, app) {
       const halo = x.createRadialGradient(CW / 2, 870, 100, CW / 2, 870, 760); halo.addColorStop(0, col.main + "55"); halo.addColorStop(1, col.main + "00");
       x.fillStyle = halo; x.fillRect(0, 0, CW, CH);
       // header
-      const logo = await loadImg("media/logo-192.png");
+      const logo = await loadImg("/media/logo-192.png");
       const lh = 104, lw = lh * logo.width / logo.height;
       x.font = "700 76px Quicksand, Manrope, sans-serif"; x.textBaseline = "middle";
       const tw = x.measureText("wingpup").width, lx = (CW - (lw + 22 + tw)) / 2;

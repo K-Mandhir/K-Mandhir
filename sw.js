@@ -1,24 +1,48 @@
-// Wingpup service worker: app shell offline, fresh product data, cached product photos.
-const V = "wingpup-v3";
-const SHELL = ["./", "index.html", "css/app.css", "js/app.js", "js/art.js", "js/studio.js", "data/products.json", "manifest.webmanifest", "icons/icon-192.png", "icons/favicon-48.png", "media/hero-night.webp", "media/logo-96.webp", "media/logo-192.webp", "media/logo-192.png"];
-self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== V + "-img").map(k => caches.delete(k)))).then(() => self.clients.claim()));
+// Wingpup service worker.
+// Code, styles, data and pages: network first (always fresh), cache only as an offline fallback.
+// Images and media: cache first. Upgrading from an older version reloads open tabs once.
+const V = "wingpup-v4";
+const SHELL = ["/", "/css/app.css", "/js/app.js", "/js/art.js", "/js/studio.js", "/data/products.json", "/manifest.webmanifest",
+  "/icons/icon-192.png", "/icons/favicon-48.png", "/media/hero-night.webp", "/media/logo-96.webp", "/media/logo-192.webp", "/media/logo-192.png"];
+
+self.addEventListener("install", e => {
+  e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
+self.addEventListener("activate", e => {
+  e.waitUntil((async () => {
+    const keys = await caches.keys();
+    const old = keys.filter(k => k !== V && k !== V + "-img");
+    await Promise.all(old.map(k => caches.delete(k)));
+    await self.clients.claim();
+    if (old.length) { // an older version was running: reload open tabs so code and styles match
+      const wins = await self.clients.matchAll({ type: "window" });
+      for (const w of wins) { try { await w.navigate(w.url); } catch {} }
+    }
+  })());
+});
+
+const isMedia = url => /\.(png|jpe?g|webp|avif|svg|ico|mp4|webm)$/i.test(url.pathname);
+async function networkFirst(req, fallbackUrl) {
+  const cache = await caches.open(V);
+  try {
+    const res = await fetch(req, { cache: "no-cache" });
+    if (res.ok) cache.put(fallbackUrl || req, res.clone());
+    return res;
+  } catch {
+    return (await cache.match(fallbackUrl || req, { ignoreSearch: true })) || (await cache.match("/")) || Response.error();
+  }
+}
 self.addEventListener("fetch", e => {
   const req = e.request; if (req.method !== "GET") return;
   const url = new URL(req.url);
-  if (url.pathname.includes("/api/")) return;
   if (url.origin === location.origin) {
-    // products.json: network first so price edits show immediately; everything else: stale-while-revalidate
-    if (url.pathname.endsWith("products.json")) {
-      e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(V).then(x => x.put(req, c)); return r; }).catch(() => caches.match(req)));
+    if (url.pathname.startsWith("/api/")) return;
+    if (req.mode === "navigate") { e.respondWith(networkFirst(req, "/")); return; }
+    if (isMedia(url)) {
+      e.respondWith(caches.open(V + "-img").then(async c => (await c.match(req)) || fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; })));
       return;
     }
-    e.respondWith(caches.match(req, { ignoreSearch: req.mode === "navigate" }).then(hit => {
-      const net = fetch(req).then(r => { if (r.ok) { const c = r.clone(); caches.open(V).then(x => x.put(req, c)); } return r; }).catch(() => hit || caches.match("index.html"));
-      return hit || net;
-    }));
+    e.respondWith(networkFirst(req));
   } else if (url.hostname === "cdn.shopify.com") {
     e.respondWith(caches.open(V + "-img").then(async c => {
       const hit = await c.match(req); if (hit) return hit;

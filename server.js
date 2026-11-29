@@ -44,7 +44,7 @@ function serveStatic(req, res, urlPath) {
     if (err || !st.isFile()) return serveStatic(req, res, "/index.html");
     const ext = path.extname(file).toLowerCase(), type = TYPES[ext] || "application/octet-stream";
     const etag = `"${st.size.toString(16)}-${st.mtimeMs.toString(16)}"`;
-    const fresh = rel === "index.html" || rel === "sw.js" || ext === ".json" || ext === ".webmanifest";
+    const fresh = rel === "index.html" || rel === "sw.js" || [".json", ".webmanifest", ".js", ".css"].includes(ext);
     const headers = { "Content-Type": type, ETag: etag, "Cache-Control": fresh ? "no-cache" : "public, max-age=3600, stale-while-revalidate=86400", Vary: "Accept-Encoding" };
     if (rel === "sw.js") headers["Service-Worker-Allowed"] = "/";
     if (req.headers["if-none-match"] === etag) return send(res, 304, "", headers);

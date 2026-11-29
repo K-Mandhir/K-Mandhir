@@ -60,7 +60,7 @@ function wingPair(color, { cls = "", draw = true } = {}) {
   };
   return `<div class="wings ${cls}" style="--glow:${color}"><span class="wing-ground"></span>${one("l")}${one("r")}</div>`;
 }
-const logoImg = (h = 30, cls = "") => `<img class="logo-img ${cls}" src="media/logo-96.webp" srcset="media/logo-96.webp 96w, media/logo-192.webp 192w" sizes="${Math.round(h * 1.62)}px" width="${Math.round(h * 1.62)}" height="${h}" alt="">`;
+const logoImg = (h = 30, cls = "") => `<img class="logo-img ${cls}" src="/media/logo-96.webp" srcset="/media/logo-96.webp 96w, /media/logo-192.webp 192w" sizes="${Math.round(h * 1.62)}px" width="${Math.round(h * 1.62)}" height="${h}" alt="">`;
 
 /* ---------------- state ---------------- */
 const app = { store, haptic, toast, esc };
@@ -167,7 +167,7 @@ function addedSheet(p) {
       <span>${icon("spark", 20)}</span><span><b>Make it a ${esc(next.label)}</b><small>Add ${next.minQty - n} more, save ${money(next.offEach * next.minQty)} in total</small></span>${icon("arrow", 18)}</button>` : ""}
     <div class="row2">
       <button class="btn btn-ghost" type="button" data-close>Keep shopping</button>
-      <a class="btn btn-primary" href="#/bag" data-close>View bag</a>
+      <a class="btn btn-primary" href="/bag" data-close>View bag</a>
     </div>`, { label: "Added to bag" });
 }
 
@@ -207,7 +207,7 @@ function bindWaitlist(root) {
     if (phone && !/^[6-9]\d{9}$/.test(phone)) { err.textContent = "Enter a 10-digit Indian mobile number, or leave it empty."; form.phone.focus(); return; }
     const btn = $("button[type=submit]", form); btn.disabled = true; btn.textContent = "Saving…";
     try {
-      const out = await postJSON("api/waitlist", { name, email, phone: phone ? "+91" + phone : "", product: pid, productLabel: p ? p.title : pid, website: fd.get("website") });
+      const out = await postJSON("/api/waitlist", { name, email, phone: phone ? "+91" + phone : "", product: pid, productLabel: p ? p.title : pid, website: fd.get("website") });
       haptic([10, 40, 18]);
       form.outerHTML = success(out.already ? "You're already on the list" : `You're on the list, ${esc(name)}!`, `We'll tell you the moment <b>${esc(p ? p.title : "it")}</b> lands.`, C(p?.colorId).main);
     } catch (ex) { err.textContent = navigator.onLine === false ? "You're offline. Connect and try again." : ex.message; btn.disabled = false; btn.textContent = "Notify me"; }
@@ -282,7 +282,7 @@ function artPanel(colorId, { label = false, draw = false } = {}) {
 }
 function card(p, { sizes = "50vw" } = {}) {
   const b = baseOf(p);
-  return `<a class="pcard reveal" href="#/p/${esc(p.id)}" style="--glow:${C(b.colorId).main}">
+  return `<a class="pcard reveal" href="/p/${esc(p.id)}" style="--glow:${C(b.colorId).main}">
     <span class="pcard-media">${productMedia(p, { sizes })}<span class="pcard-chip">${chip(p)}</span></span>
     <span class="pcard-body"><b>${esc(p.title)}</b><span class="muted">${esc(p.short)}</span>
     <span class="pcard-price">${soon(p) ? `<span class="notify-link">Notify me ${icon("arrow", 15)}</span>` : money(priceOf(p))}</span></span></a>`;
@@ -302,7 +302,7 @@ function renderHome() {
   const s = cfg.store.socials;
   $("#v-home").innerHTML = `
   <section class="hero" id="hero" style="--glow:${C("pink").main}">
-    <img class="hero-bg" src="media/hero-night.webp" alt="" fetchpriority="high" decoding="async">
+    <img class="hero-bg" src="/media/hero-night.webp" alt="" fetchpriority="high" decoding="async">
     <span class="hero-shade" aria-hidden="true"></span>
     <span class="bokeh" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
     <canvas class="snow" id="snow" aria-hidden="true"></canvas>
@@ -316,8 +316,8 @@ function renderHome() {
         <span class="hp-label" id="heroColorLabel">${esc(C("pink").mood)}</span>
       </div>
       <div class="hero-ctas">
-        <a class="btn btn-primary btn-lg" id="heroBuy" href="#/p/${esc(pink.id)}">Shop Pink · ${money(pink.price)}</a>
-        <a class="btn btn-glass btn-lg" href="#/studio">Try on your dog</a>
+        <a class="btn btn-primary btn-lg" id="heroBuy" href="/p/${esc(pink.id)}">Shop Pink · ${money(pink.price)}</a>
+        <a class="btn btn-glass btn-lg" href="/studio">Try on your dog</a>
       </div>
     </div>
   </section>
@@ -325,7 +325,7 @@ function renderHome() {
   <div class="marquee" aria-label="Highlights"><div class="marquee-track">${[...c.marquee, ...c.marquee].map(m => `<span>${esc(m)}</span><i aria-hidden="true">✦</i>`).join("")}</div></div>
 
   <section class="sec">
-    ${sectionHead("The collection", "Pick your glow", `<a class="link" href="#/shop">Shop all ${icon("arrow", 15)}</a>`)}
+    ${sectionHead("The collection", "Pick your glow", `<a class="link" href="/shop">Shop all ${icon("arrow", 15)}</a>`)}
     <div class="rail">${wings.map(p => colorCard(p)).join("")}</div>
   </section>
 
@@ -342,7 +342,7 @@ function renderHome() {
   </section>
 
   <section class="story reveal">
-    <img src="media/night-houses.webp" alt="" loading="lazy" decoding="async">
+    <img src="/media/night-houses.webp" alt="" loading="lazy" decoding="async">
     <div class="story-copy"><p class="eyebrow">Night walks, upgraded</p><h2>${esc(c.storyTitle)}</h2><p>${esc(c.storyText)}</p></div>
   </section>
 
@@ -352,7 +352,7 @@ function renderHome() {
   </section>
 
   <section class="sec">
-    <a class="studio-promo reveal" href="#/studio">
+    <a class="studio-promo reveal" href="/studio">
       <span class="sp-art" aria-hidden="true"><img src="${dogThumb()}" alt="" width="120" height="132">${wingPair(C("pink").main, { cls: "wings-promo", draw: false })}</span>
       <span class="sp-copy"><p class="eyebrow">Wing Studio</p><b>See it on your dog first</b><span>Upload a photo, pick a colour and style, and save a glow card to share. Your photo never leaves your phone.</span><span class="link">Open Wing Studio ${icon("arrow", 15)}</span></span>
     </a>
@@ -368,22 +368,22 @@ function renderHome() {
 
   <section class="sec">
     ${sectionHead("Real night walks", "Out in the wild")}
-    <div class="gallery-rail">${pink.images.slice(1, 5).map(im => `<a href="#/p/${esc(pink.id)}" class="gr-item reveal">${picture(im.src, im.alt, { sizes: "72vw" })}</a>`).join("")}</div>
+    <div class="gallery-rail">${pink.images.slice(1, 5).map(im => `<a href="/p/${esc(pink.id)}" class="gr-item reveal">${picture(im.src, im.alt, { sizes: "72vw" })}</a>`).join("")}</div>
   </section>
 
   <section class="sec">
     ${sectionHead("Gifting season", "Better in packs")}
-    <div class="bundle-grid">${bundles.map(p => `<a class="bundle reveal" href="#/p/${esc(p.id)}"><span class="b-n">×${p.bundleOf.qty}</span><span class="b-copy"><b>${esc(p.title)}</b><span class="muted">${esc(p.short)}</span></span><span class="b-price">${money(priceOf(p))}<small>Save ${money(baseOf(p).price * p.bundleOf.qty - priceOf(p))}</small></span></a>`).join("")}</div>
+    <div class="bundle-grid">${bundles.map(p => `<a class="bundle reveal" href="/p/${esc(p.id)}"><span class="b-n">×${p.bundleOf.qty}</span><span class="b-copy"><b>${esc(p.title)}</b><span class="muted">${esc(p.short)}</span></span><span class="b-price">${money(priceOf(p))}<small>Save ${money(baseOf(p).price * p.bundleOf.qty - priceOf(p))}</small></span></a>`).join("")}</div>
   </section>
 
   <section class="sec">
     ${sectionHead("Questions", "Before you order")}
     <div class="acc reveal">${cfg.faq.slice(0, 5).map(f => `<details><summary>${esc(f.q)}</summary><div><p>${esc(f.a)}</p></div></details>`).join("")}</div>
-    <a class="link" href="#/page/faq">All questions ${icon("arrow", 15)}</a>
+    <a class="link" href="/page/faq">All questions ${icon("arrow", 15)}</a>
   </section>
 
   <section class="sec waitlist-sec" id="waitlist">
-    <img class="wl-banner reveal" src="media/banner.webp" alt="Wingpup: light-up wings for every night walk" loading="lazy" decoding="async" width="1400" height="467">
+    <img class="wl-banner reveal" src="/media/banner.webp" alt="Wingpup: light-up wings for every night walk" loading="lazy" decoding="async" width="1400" height="467">
     <div class="wl-card reveal">
       <p class="eyebrow">Coming soon</p>
       <h2>Blue, Purple &amp; Red are on the way</h2>
@@ -399,7 +399,7 @@ function renderHome() {
 }
 function colorCard(p) {
   const c = C(p.colorId);
-  return `<a class="ccard reveal" href="#/p/${esc(p.id)}" style="--glow:${c.main}">
+  return `<a class="ccard reveal" href="/p/${esc(p.id)}" style="--glow:${c.main}">
     <span class="cc-top">${chip(p)}</span>
     ${wingPair(c.main, { cls: "wings-card", draw: false })}
     <span class="cc-body"><b>${esc(c.name)}</b><span>${esc(c.mood)}</span><span class="cc-price">${soon(p) ? `Notify me ${icon("arrow", 14)}` : money(p.price)}</span></span>
@@ -423,8 +423,8 @@ function footer() {
       <a href="mailto:${esc(cfg.store.contactEmail)}" aria-label="Email Wingpup">${icon("mail")}</a>
     </div>
     <nav class="f-links" aria-label="Footer">
-      <a href="#/shop">Shop</a><a href="#/studio">Wing Studio</a><a href="#/page/shipping">Shipping &amp; returns</a><a href="#/page/faq">FAQ</a>
-      <a href="#/page/contact">Contact</a><a href="#/page/about">Our story</a><a href="#/page/privacy">Privacy</a><a href="#/page/built">How I built this</a>
+      <a href="/shop">Shop</a><a href="/studio">Wing Studio</a><a href="/page/shipping">Shipping &amp; returns</a><a href="/page/faq">FAQ</a>
+      <a href="/page/contact">Contact</a><a href="/page/about">Our story</a><a href="/page/privacy">Privacy</a><a href="/page/built">How I built this</a>
     </nav>
     <p class="micro">${esc(cfg.copy.disclaimer)}</p>
     <p class="micro">© ${new Date().getFullYear()} Wingpup · Built with AI · Deployed on Embarko · #DeployWithEmbarko</p>
@@ -477,7 +477,7 @@ let shopFilter = "all";
 
 function renderProduct(id) {
   const p = P(id);
-  if (!p) { $("#v-product").innerHTML = `<div class="empty"><h2>Product not found</h2><a class="btn btn-primary" href="#/shop">Back to shop</a></div>`; return; }
+  if (!p) { $("#v-product").innerHTML = `<div class="empty"><h2>Product not found</h2><a class="btn btn-primary" href="/shop">Back to shop</a></div>`; return; }
   const b = baseOf(p), c = C(b.colorId), isSoon = soon(p), d = cfg.details, pol = cfg.policies;
   const packs = (cfg.bundleTiers || []).filter(t => t.productIds.includes(b.id));
   let qty = p.type === "bundle" ? p.bundleOf.qty : 1;
@@ -496,7 +496,7 @@ function renderProduct(id) {
 
       <p class="opt-label">Colour <b>${esc(c.name)}</b></p>
       <div class="swatches" role="list">
-        ${cfg.products.filter(x => x.type === "wings").map(x => { const xc = C(x.colorId); return `<a role="listitem" class="sw ${x.colorId === b.colorId ? "on" : ""}" href="#/p/${esc(x.id)}" aria-label="${esc(xc.name)}${soon(x) ? ", coming soon" : ""}" aria-current="${x.colorId === b.colorId ? "true" : "false"}" style="--c:${xc.main}"><i></i>${soon(x) ? '<small>Soon</small>' : ""}</a>`; }).join("")}
+        ${cfg.products.filter(x => x.type === "wings").map(x => { const xc = C(x.colorId); return `<a role="listitem" class="sw ${x.colorId === b.colorId ? "on" : ""}" href="/p/${esc(x.id)}" aria-label="${esc(xc.name)}${soon(x) ? ", coming soon" : ""}" aria-current="${x.colorId === b.colorId ? "true" : "false"}" style="--c:${xc.main}"><i></i>${soon(x) ? '<small>Soon</small>' : ""}</a>`; }).join("")}
       </div>
 
       ${!isSoon && packs.length ? `<p class="opt-label">Pack</p>
@@ -507,7 +507,7 @@ function renderProduct(id) {
       <div class="buy" id="buyMain">
         ${isSoon ? `<button class="btn btn-primary btn-lg btn-block" type="button" data-notify="${esc(b.id)}">Notify me when ${esc(c.name)} lands</button>`
                  : `<button class="btn btn-primary btn-lg btn-block" type="button" id="pdAdd"></button>`}
-        <a class="btn btn-ghost btn-block" href="#/studio" data-studio-color="${esc(b.colorId)}">${icon("studio", 19)} Try ${esc(c.name)} on your dog</a>
+        <a class="btn btn-ghost btn-block" href="/studio" data-studio-color="${esc(b.colorId)}">${icon("studio", 19)} Try ${esc(c.name)} on your dog</a>
       </div>
 
       <ul class="pd-perks">
@@ -566,7 +566,7 @@ function renderBag() {
     el.innerHTML = `<div class="empty">
       <div class="empty-art">${wingPair(C("pink").main, { cls: "wings-empty" })}</div>
       <h1>Your bag is empty</h1><p class="muted">Try some wings on your pup first, then come back.</p>
-      <div class="row2"><a class="btn btn-primary" href="#/shop">Shop wings</a><a class="btn btn-ghost" href="#/studio">Wing Studio</a></div></div>`;
+      <div class="row2"><a class="btn btn-primary" href="/shop">Shop wings</a><a class="btn btn-ghost" href="/studio">Wing Studio</a></div></div>`;
     return;
   }
   const t = totals(), url = checkoutURL(), q = bagCount();
@@ -609,11 +609,11 @@ function renderMore() {
   $("#v-more").innerHTML = `
     <div class="page-head"><div class="more-brand">${logoImg(40)}<div><span class="wordmark">wingpup</span><p class="muted">${esc(cfg.copy.tagline)}</p></div></div></div>
     <p class="list-title">Shop</p>
-    <ul class="list">${row("#/shop", "All wings", "shop")}${row("#/studio", "Wing Studio", "studio")}${row("#/home/waitlist", "Join the waitlist", "spark")}</ul>
+    <ul class="list">${row("/shop", "All wings", "shop")}${row("/studio", "Wing Studio", "studio")}${row("/home/waitlist", "Join the waitlist", "spark")}</ul>
     <p class="list-title">Help</p>
-    <ul class="list">${row("#/page/shipping", "Shipping &amp; returns", "truck")}${row("#/page/faq", "FAQ", "spark")}${row("#/page/contact", "Contact us", "mail")}</ul>
+    <ul class="list">${row("/page/shipping", "Shipping &amp; returns", "truck")}${row("/page/faq", "FAQ", "spark")}${row("/page/contact", "Contact us", "mail")}</ul>
     <p class="list-title">About</p>
-    <ul class="list">${row("#/page/about", "Our story", "home")}${row("#/page/built", "How I built this", "studio")}${row("#/page/privacy", "Privacy", "lock")}</ul>
+    <ul class="list">${row("/page/about", "Our story", "home")}${row("/page/built", "How I built this", "studio")}${row("/page/privacy", "Privacy", "lock")}</ul>
     <p class="list-title">Settings</p>
     <ul class="list">
       <li><label class="list-row"><span class="lr-ico">${icon("moon", 20)}</span><span>Light mode</span><input type="checkbox" class="switch-in" id="themeSwitch"></label></li>
@@ -636,7 +636,7 @@ const PAGES = {
 function renderPage(slug) {
   const el = $("#v-page"), pol = cfg.policies, s = cfg.store.socials;
   let body = "";
-  if (slug === "about") body = `<div class="prose">${cfg.about.map(t => `<p>${esc(t)}</p>`).join("")}</div><img class="page-banner" src="media/banner.webp" alt="Wingpup: light-up wings for every night walk" loading="lazy" width="1400" height="467">`;
+  if (slug === "about") body = `<div class="prose">${cfg.about.map(t => `<p>${esc(t)}</p>`).join("")}</div><img class="page-banner" src="/media/banner.webp" alt="Wingpup: light-up wings for every night walk" loading="lazy" width="1400" height="467">`;
   else if (slug === "shipping") body = `<div class="prose"><h2>Shipping</h2>${pol.shipping.map(([h, t]) => `<p><b>${esc(h)}.</b> ${esc(t)}</p>`).join("")}<h2>Returns</h2>${pol.returns.map(([h, t]) => `<p><b>${esc(h)}.</b> ${esc(t)}</p>`).join("")}</div>`;
   else if (slug === "faq") body = `<div class="acc">${cfg.faq.map(f => `<details><summary>${esc(f.q)}</summary><div><p>${esc(f.a)}</p></div></details>`).join("")}</div>`;
   else if (slug === "privacy") body = `<div class="prose"><p>${esc(pol.privacy)}</p></div>`;
@@ -658,7 +658,7 @@ function renderPage(slug) {
     <ol class="timeline">${b.steps.map(([h, t], i) => `<li class="reveal" style="--d:${i * 90}ms"><span>0${i + 1}</span><div><b>${esc(h)}</b><p>${esc(t)}</p></div></li>`).join("")}</ol>
     <div class="embarko-badge"><span class="eb-mark" aria-hidden="true">▲</span><span><small>Deployed on</small><b>Embarko</b></span></div>
     <p class="center hashtag">#DeployWithEmbarko</p>`; }
-  else { el.innerHTML = `<div class="empty"><h2>Page not found</h2><a class="btn btn-primary" href="#/">Home</a></div>`; return; }
+  else { el.innerHTML = `<div class="empty"><h2>Page not found</h2><a class="btn btn-primary" href="/">Home</a></div>`; return; }
   el.innerHTML = `<div class="page-head"><h1>${esc(PAGES[slug])}</h1></div>${body}${footer()}`;
   $("#appTitle").textContent = PAGES[slug];
   observeReveals(el);
@@ -670,7 +670,7 @@ function renderPage(slug) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "That email doesn't look right."; return cf.email.focus(); }
     if (message.length < 5) { err.textContent = "Please write a short message."; return cf.message.focus(); }
     const btn = $("button", cf); btn.disabled = true; btn.textContent = "Sending…";
-    try { await postJSON("api/contact", { name, email, message, website: fd.get("website") }); cf.outerHTML = success(`Thanks, ${esc(name)}!`, "We got your message and will reply by email."); }
+    try { await postJSON("/api/contact", { name, email, message, website: fd.get("website") }); cf.outerHTML = success(`Thanks, ${esc(name)}!`, "We got your message and will reply by email."); }
     catch (ex) { err.textContent = ex.message; btn.disabled = false; btn.textContent = "Send message"; }
   });
 }
@@ -683,8 +683,13 @@ const VIEW_OF = { home: "home", studio: "studio", shop: "shop", p: "product", ba
 let current = null, pendingStudioColor = null, firstRoute = true;
 const scrollMem = {};
 
+function navigate(path, { replace = false } = {}) {
+  if (path === location.pathname + location.search) { route(); return; }
+  history[replace ? "replaceState" : "pushState"]({}, "", path);
+  route();
+}
 async function route() {
-  const raw = location.hash.replace(/^#\/?/, "");
+  const raw = location.pathname.replace(/^\/+/, "").replace(/\/+$/, "");
   const [nameRaw, arg] = raw.split("/");
   const name = TITLES.hasOwnProperty(nameRaw) ? nameRaw : "home";
   const swap = () => doRoute(name, arg);
@@ -726,7 +731,7 @@ async function doRoute(name, arg) {
     if (current === "studio") studio.show();
   }
   onScroll();
-  const target = (view === "product" || view === "page") && prev !== view ? 0 : (view === "home" && location.hash.includes("waitlist") ? null : (scrollMem[view] || 0));
+  const target = (view === "product" || view === "page") && prev !== view ? 0 : (view === "home" && arg === "waitlist" ? null : (scrollMem[view] || 0));
   if (target === null) { const w = $("#waitlist"); if (w) w.scrollIntoView(); } else scrollTo(0, target);
   firstRoute = false;
 }
@@ -747,7 +752,7 @@ document.addEventListener("click", e => {
     hero.style.setProperty("--glow", col.main); $(".wings-hero").style.setProperty("--glow", col.main);
     $$("[data-hero-color]").forEach(x => x.setAttribute("aria-checked", x === hc));
     $("#heroColorLabel").textContent = col.mood;
-    const hb = $("#heroBuy"); hb.href = `#/p/${p.id}`; hb.textContent = soon(p) ? `Notify me · ${col.name}` : `Shop ${col.name} · ${money(p.price)}`;
+    const hb = $("#heroBuy"); hb.href = `/p/${p.id}`; hb.textContent = soon(p) ? `Notify me · ${col.name}` : `Shop ${col.name} · ${money(p.price)}`;
     return;
   }
   const nb = t.closest("[data-notify]"); if (nb) { haptic(); app.openWaitlist(nb.dataset.notify); return; }
@@ -760,6 +765,11 @@ document.addEventListener("click", e => {
   const rm = t.closest("[data-rm]"); if (rm) { haptic(12); bag.splice(+rm.dataset.rm, 1); saveBag(); renderBag(); toast("Removed from bag"); return; }
   const bi = t.closest("[data-bi]"); if (bi) { haptic(); const it = bag[+bi.dataset.bi]; it.qty = Math.max(1, Math.min(10, it.qty + +bi.dataset.q)); saveBag(); renderBag(); return; }
   if (t.closest(".btn, .tab, .pchip, .opt, .scene-chip, .list-row, .icon-btn, .pcard, .ccard")) haptic(6);
+  const a = t.closest("a[href]");
+  if (a && !e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && !a.target && !a.hasAttribute("download")) {
+    const url = new URL(a.href, location.href);
+    if (url.origin === location.origin && !url.pathname.startsWith("/api/")) { e.preventDefault(); navigate(url.pathname + url.search); }
+  }
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && sheet().open) { e.preventDefault(); closeSheet(); } });
 addEventListener("scroll", onScroll, { passive: true });
@@ -767,17 +777,17 @@ addEventListener("scroll", onScroll, { passive: true });
 /* ---------------- boot ---------------- */
 async function boot() {
   applyTheme(store.get("theme", "dark"));
-  try { cfg = await (await fetch("data/products.json", { cache: "no-cache" })).json(); }
+  try { cfg = await (await fetch("/data/products.json", { cache: "no-cache" })).json(); }
   catch { $("#v-home").innerHTML = `<div class="empty"><h2>Can't load Wingpup right now</h2><p class="muted">Check your connection and try again.</p><button class="btn btn-primary" type="button" onclick="location.reload()">Retry</button></div>`; return; }
   const fmt = new Intl.NumberFormat(cfg.store.locale || "en-IN", { style: "currency", currency: cfg.store.currency || "INR", maximumFractionDigits: 0 });
   money = n => fmt.format(Math.round(n));
   app.cfg = cfg; app.money = money;
 
-  $("#tabs").innerHTML = `<span class="dock-ind" aria-hidden="true"></span>` + [["home", "Home", "#/"], ["studio", "Studio", "#/studio"], ["shop", "Shop", "#/shop"], ["bag", "Bag", "#/bag"], ["more", "More", "#/more"]].map(([k, l, h]) =>
+  $("#tabs").innerHTML = `<span class="dock-ind" aria-hidden="true"></span>` + [["home", "Home", "/"], ["studio", "Studio", "/studio"], ["shop", "Shop", "/shop"], ["bag", "Bag", "/bag"], ["more", "More", "/more"]].map(([k, l, h]) =>
     `<a class="tab" id="tab-${k}" data-tab="${k}" href="${h}">${icon(k, 22)}<span>${l}</span>${k === "bag" ? '<b id="bagBadge" class="badge-count" hidden>0</b>' : ""}</a>`).join("");
   $("#themeBtn").addEventListener("click", toggleTheme);
   $("#backBtn").innerHTML = icon("back", 22);
-  $("#backBtn").addEventListener("click", () => { haptic(); history.length > 1 ? history.back() : (location.hash = "#/shop"); });
+  $("#backBtn").addEventListener("click", () => { haptic(); history.length > 1 ? history.back() : navigate("/shop"); });
   $("#sheet").addEventListener("click", e => { if (e.target === e.currentTarget) closeSheet(); });
   $("#sheet").addEventListener("close", () => document.documentElement.classList.remove("lock"));
   $("#installBanner").addEventListener("click", e => {
@@ -787,14 +797,16 @@ async function boot() {
   });
   applyTheme(document.documentElement.dataset.theme);
   saveBag();
-  addEventListener("hashchange", route);
+  addEventListener("popstate", route);
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash.startsWith("#/")) history.replaceState({}, "", location.hash.slice(1) || "/"); // old #/ links still work
   await route();
 
   const visits = store.get("visits", 0) + 1; store.set("visits", visits);
   if (visits >= 2) app.maybeInstallNudge();
   const sp = $("#splash"); if (sp) { sp.classList.add("out"); setTimeout(() => sp.remove(), 500); }
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-    const reg = () => navigator.serviceWorker.register("sw.js").catch(() => {});
+    const reg = () => navigator.serviceWorker.register("/sw.js").catch(() => {});
     document.readyState === "complete" ? reg() : addEventListener("load", reg);
   }
 }
