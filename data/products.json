@@ -1,0 +1,109 @@
+{
+  "_readme": "Edit this file to change products, prices, colours and copy. No code changes needed. status: available | preorder | coming_soon. shopifyVariantId: the number from Shopify (Products > variant URL), or null if not in your store yet.",
+
+  "store": {
+    "name": "Wingpup",
+    "shopifyDomain": "wingpup.myshopify.com",
+    "currency": "USD",
+    "contactEmail": "wingpup.shop@gmail.com",
+    "instagram": "wingpupus",
+    "appUrl": "wingpup.embarko.app"
+  },
+
+  "copy": {
+    "pitch": "Glowing fairy wings that follow your pup on every night walk.",
+    "heroTitle": "Give your pup wings",
+    "heroSub": "A tiny collar light that projects a glowing wing on each side of your dog. Try it on your pup first.",
+    "howItWorks": [
+      { "icon": "clip",  "title": "Clip it on",       "text": "Loop the soft strap around the collar your dog already wears." },
+      { "icon": "wings", "title": "Choose your wings", "text": "Press the button. Both lenses light up, one wing on each side." },
+      { "icon": "walk",  "title": "Light up walks",    "text": "The wings glow on the ground and follow every step. Best at dusk and after dark." }
+    ],
+    "checkoutNote": "Secure checkout on Shopify",
+    "disclaimer": "Wingpup is a fun accessory, not a safety light. Keep using reflective gear near roads."
+  },
+
+  "hero": {
+    "video": null,
+    "videoNote": "To use your Google Flow video: put a compressed MP4 (under 3 MB, 720p, no sound) in /media and set \"video\": \"media/hero.mp4\".",
+    "poster": "https://cdn.shopify.com/s/files/1/1015/6317/1096/files/shopify_02_cavapoo_pink_wings_2048.jpg?v=1795122251",
+    "posterAlt": "A dog on a snowy street at night with pink fairy wings glowing on the ground beside it"
+  },
+
+  "bundleTiers": [
+    { "minQty": 2, "offEach": 7,  "label": "2-pack", "productIds": ["projector"] },
+    { "minQty": 3, "offEach": 11, "label": "3-pack", "productIds": ["projector"] }
+  ],
+  "bundleNote": "Bundle savings are applied automatically at Shopify checkout.",
+
+  "colors": [
+    { "id": "pink",   "name": "Pink",   "main": "#FF5FAE", "core": "#FFF0F8", "edge": "#FFA6D6" },
+    { "id": "blue",   "name": "Blue",   "main": "#3FA9FF", "core": "#EAF6FF", "edge": "#9AD5FF" },
+    { "id": "purple", "name": "Purple", "main": "#A45CFF", "core": "#F4EBFF", "edge": "#D2ADFF" },
+    { "id": "red",    "name": "Red",    "main": "#FF3B5C", "core": "#FFECEC", "edge": "#FF98A8" }
+  ],
+
+  "wingStyles": [
+    { "id": "fairy",     "name": "Fairy",     "matchesProduct": true },
+    { "id": "butterfly", "name": "Butterfly", "matchesProduct": false },
+    { "id": "angel",     "name": "Angel",     "matchesProduct": false }
+  ],
+  "styleNote": "Preview only. Wingpup projects the Fairy wing design.",
+
+  "products": [
+    {
+      "id": "projector",
+      "title": "Wingpup Fairy Wing Projector",
+      "short": "Glowing wings for night walks",
+      "price": 44.99,
+      "images": [
+        { "src": "https://cdn.shopify.com/s/files/1/1015/6317/1096/files/shopify_01_cavapoo_product_closeup_2048.jpg?v=1795122251", "alt": "Dog walking in the snow wearing Wingpup with glowing pink fairy wings on the ground" },
+        { "src": "https://cdn.shopify.com/s/files/1/1015/6317/1096/files/shopify_02_cavapoo_pink_wings_2048.jpg?v=1795122251", "alt": "Walking a dog on a leash at night with pink fairy wings glowing on both sides" },
+        { "src": "https://cdn.shopify.com/s/files/1/1015/6317/1096/files/wingpup-golden-benefits.webp?v=1795579884", "alt": "Golden retriever on a snowy night walk with Wingpup and glowing pink fairy wings" },
+        { "src": "https://cdn.shopify.com/s/files/1/1015/6317/1096/files/35ace106-fb10-4574-80be-fa58de4ae914.png?v=1795578800", "alt": "Fluffy black dog sitting on a snowy path wearing Wingpup, pink fairy wings glowing on the ground" },
+        { "src": "https://cdn.shopify.com/s/files/1/1015/6317/1096/files/shopify_03_projector_product_detail_2048.jpg?v=1795122250", "alt": "The Wingpup projector with its soft strap loop" }
+      ],
+      "variants": [
+        { "id": "pink",   "colorId": "pink",   "name": "Pink",   "status": "preorder",    "shopifyVariantId": "53356384059672", "price": 44.99 },
+        { "id": "blue",   "colorId": "blue",   "name": "Blue",   "status": "coming_soon", "shopifyVariantId": null, "price": 44.99 },
+        { "id": "purple", "colorId": "purple", "name": "Purple", "status": "coming_soon", "shopifyVariantId": null, "price": 44.99 },
+        { "id": "red",    "colorId": "red",    "name": "Red",    "status": "coming_soon", "shopifyVariantId": null, "price": 44.99 }
+      ],
+      "description": "Loop it on the collar, press the button, and glowing fairy wings light up on the ground on both sides of your dog. The wings move with every step.",
+      "bullets": [
+        "Loops onto the collar your dog already wears",
+        "A lens on each end: one wing on each side",
+        "One button on top to switch it on",
+        "Shows best at dusk and after dark"
+      ],
+      "inTheBox": ["1 × Wingpup Fairy Wing Projector", "1 × Soft strap loop"],
+      "preorderNote": "Pre-order: your Wingpup is reserved when you order. Orders ship in the order they were placed as soon as the new batch arrives, with tracking by email.",
+      "faq": [
+        { "q": "When will my pre-order ship?", "a": "Your Wingpup is reserved the moment you order, and orders ship in reservation order as soon as the new batch arrives. You'll get tracking by email the moment yours is on its way." },
+        { "q": "Will I see the wings in daylight?", "a": "Wingpup is made for dusk and after dark. The darker the ground, the brighter the wings. Snow and wet pavement look especially good." },
+        { "q": "Will it fit my dog's collar?", "a": "The soft strap loops around a regular flat collar. Pull it snug so the light sits on top and both lenses point to the sides." },
+        { "q": "Will my dog mind wearing it?", "a": "It's small and sits on the collar your dog already wears. Let your pup sniff it first, then start with a short walk around the block." },
+        { "q": "Is it a safety light?", "a": "No. It's a fun accessory, not a safety device. Keep using reflective gear near roads." },
+        { "q": "What if it's not right for us?", "a": "You can return it within 14 days of delivery if it's unused and in its original packaging. See Shipping & Returns for details." }
+      ]
+    }
+  ],
+
+  "policies": {
+    "shipping": [
+      ["Pre-orders", "Wingpup is currently available on pre-order. Pre-orders do not ship right away. Your order is reserved when you buy, and orders ship in the order they were placed as soon as our new batch arrives."],
+      ["Shipping cost", "Shipping costs, if any, are shown at checkout before you pay."],
+      ["Tracking", "As soon as your order ships, you'll get a tracking number by email."],
+      ["Duties and taxes", "Depending on your country, import duties or taxes may apply on delivery. These are set by your country and are not charged by Wingpup."],
+      ["Lost or damaged parcels", "If your parcel arrives damaged, or tracking shows no movement for 10 business days, email us and we'll help sort it out."]
+    ],
+    "returns": [
+      ["Returns", "You can return your Wingpup within 14 days of delivery, as long as it's unused and in its original packaging. Email us first and we'll send you the return steps."],
+      ["Return shipping", "If you change your mind, return shipping is paid by you. If your item is damaged or faulty, we cover the shipping."],
+      ["Damaged or faulty items", "If your Wingpup arrives damaged or doesn't work, email us within 14 days of delivery with a photo or short video. We'll send a replacement or give you a full refund."],
+      ["Cancelling a pre-order", "You can cancel your pre-order for a full refund any time before it ships. Just email us with your order number."],
+      ["Refunds", "Once we receive and check your return, we'll refund your original payment method within 5–10 business days."]
+    ],
+    "privacy": "Your dog photos never leave your phone: Wing Studio runs entirely in your browser. Your cart, theme and studio settings are saved only on this device. If you join a waitlist, we store your name, email and the product you picked, only to tell you when it's available. Checkout happens on Shopify under Wingpup's privacy policy."
+  }
+}
