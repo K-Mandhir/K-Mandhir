@@ -131,10 +131,13 @@ function soonOptions() {
   }
   return out;
 }
-// Saves one waitlist entry. On Embarko, this is wired to the app's form storage.
-async function saveWaitlistEntry(entry) {
-  if (typeof window.embarkoSubmit === "function") await window.embarkoSubmit("waitlist", entry);
-  const list = store.get("waitlist", []); list.push(entry); store.set("waitlist", list);
+// Saves one waitlist entry on the Wingpup server (stored in the app's data folder on Embarko).
+async function saveWaitlistEntry(entry, hp) {
+  const res = await fetch("api/waitlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...entry, website: hp }) });
+  const out = await res.json().catch(() => ({}));
+  if (!res.ok || !out.ok) throw new Error(out.error || "Couldn't save just now. Please try again.");
+  const list = store.get("waitlist", []); list.push({ email: entry.email, product: entry.product }); store.set("waitlist", list);
+  return out;
 }
 app.openWaitlist = (productId, variantId) => {
   const opts = soonOptions(), pre = `${productId}:${variantId || ""}`;
@@ -143,8 +146,8 @@ app.openWaitlist = (productId, variantId) => {
   openSheet(`
     <div class="sheet-head"><span class="glow-dot" style="--c:${c ? c.main : "#5CC8FF"}"></span><h2 id="wlTitle">Notify me</h2></div>
     <p class="muted">Be first to know when it lands. One email, no spam.</p>
-    <form id="wlForm" novalidate data-embarko-form="waitlist">
-      <!-- EMBARKO: save submissions of this form (fields: name, email, product) in the app's form storage. -->
+    <form id="wlForm" novalidate>
+      <label class="sr-only" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>
       <label class="field"><span>Your name</span><input name="name" autocomplete="given-name" maxlength="60" required autofocus></label>
       <label class="field"><span>Email</span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required></label>
       <label class="field"><span>Which product?</span><select name="product">${opts.map(o => `<option value="${esc(o.value)}" ${o === chosen ? "selected" : ""}>${esc(o.label)}</option>`).join("")}</select></label>
@@ -154,7 +157,7 @@ app.openWaitlist = (productId, variantId) => {
   const form = $("#wlForm");
   form.addEventListener("submit", async e => {
     e.preventDefault();
-    const fd = new FormData(form), name = fd.get("name").trim(), email = fd.get("email").trim(), product = fd.get("product");
+    const fd = new FormData(form), name = fd.get("name").trim(), email = fd.get("email").trim(), product = fd.get("product"), hp = fd.get("website");
     const err = form.querySelector(".form-err");
     if (!name) { err.textContent = "Please add your name."; form.name.focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "That email doesn't look right."; form.email.focus(); return; }
@@ -163,8 +166,8 @@ app.openWaitlist = (productId, variantId) => {
       return waitlistDone(name, label, true);
     }
     const btn = form.querySelector("button"); btn.disabled = true; btn.textContent = "Saving…";
-    try { await saveWaitlistEntry({ name, email, product, productLabel: label, createdAt: new Date().toISOString() }); waitlistDone(name, label); }
-    catch { err.textContent = "Couldn't save just now. Please try again."; btn.disabled = false; btn.textContent = "Notify me"; }
+    try { const out = await saveWaitlistEntry({ name, email, product, productLabel: label }, hp); waitlistDone(name, label, out.already); }
+    catch (ex) { err.textContent = navigator.onLine === false ? "You're offline. Connect and try again." : ex.message; btn.disabled = false; btn.textContent = "Notify me"; }
   });
 };
 function waitlistDone(name, label, already) {

@@ -1,5 +1,5 @@
 // Wingpup service worker: app shell offline, fresh product data, cached product photos.
-const V = "wingpup-v1";
+const V = "wingpup-v2";
 const SHELL = ["./", "index.html", "css/app.css", "js/app.js", "js/art.js", "js/studio.js", "data/products.json", "manifest.webmanifest", "icons/icon-192.png", "icons/favicon.svg"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
@@ -8,6 +8,7 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const req = e.request; if (req.method !== "GET") return;
   const url = new URL(req.url);
+  if (url.pathname.includes("/api/")) return;
   if (url.origin === location.origin) {
     // products.json: network first so price edits show immediately; everything else: stale-while-revalidate
     if (url.pathname.endsWith("products.json")) {
