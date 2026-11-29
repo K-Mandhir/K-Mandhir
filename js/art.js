@@ -80,7 +80,7 @@ export function dogSVG(b) {
   if (b.curly) P.push(`<circle cx="100" cy="50" r="18" fill="${b.fur}"/><circle cx="86" cy="56" r="12" fill="${b.fur}"/><circle cx="114" cy="56" r="12" fill="${b.fur}"/>`);
   if (b.bow) {
     P.push(`<ellipse cx="100" cy="50" rx="15" ry="12" fill="${b.fur}"/><ellipse cx="100" cy="68" rx="18" ry="12" fill="${b.dark}" opacity=".55"/>`);
-    P.push(`<path d="M100 40 L86 32 L86 48 Z M100 40 L114 32 L114 48 Z" fill="#3FA9FF"/><circle cx="100" cy="40" r="4" fill="#FFC94D"/>`);
+    P.push(`<path d="M100 40 L86 32 L86 48 Z M100 40 L114 32 L114 48 Z" fill="#FF4FAE"/><circle cx="100" cy="40" r="4" fill="#FFB868"/>`);
   }
   // muzzle
   if (b.mask) {
@@ -136,8 +136,22 @@ function angelPath() {
   p.moveTo(70, -24); p.ellipse(34, -24, 38, 26, -0.35, 0, Math.PI * 2);
   return p;
 }
+function dragonPath() {
+  const p = new Path2D();
+  // leading edge (arm bone) out to the tip, then a scalloped membrane between finger tips
+  p.moveTo(0, 0); p.lineTo(16, -26); p.quadraticCurveTo(76, -100, 152, -96);
+  p.quadraticCurveTo(128, -60, 168, -34);
+  p.quadraticCurveTo(126, -12, 146, 26);
+  p.quadraticCurveTo(108, 22, 100, 68);
+  p.quadraticCurveTo(56, 40, 0, 0);
+  return p;
+}
 function veins(style) {
   const p = new Path2D();
+  if (style === "dragon") {
+    for (const [x, y] of [[152, -96], [168, -34], [146, 26], [100, 68]]) { p.moveTo(22, -28); p.lineTo(x, y); }
+    return p;
+  }
   if (style === "angel") {
     for (const deg of [-64, -36, -8, 20]) { const a = deg * Math.PI / 180; p.moveTo(6 * Math.cos(a), 6 * Math.sin(a)); p.lineTo(120 * Math.cos(a), 120 * Math.sin(a)); }
     return p;
@@ -149,11 +163,12 @@ function veins(style) {
   return p;
 }
 const PATHS = {};
-const getPath = s => PATHS[s] || (PATHS[s] = { body: s === "butterfly" ? butterflyPath() : s === "angel" ? angelPath() : fairyPath(), veins: veins(s) });
+const getPath = s => PATHS[s] || (PATHS[s] = { body: s === "butterfly" ? butterflyPath() : s === "angel" ? angelPath() : s === "dragon" ? dragonPath() : fairyPath(), veins: veins(s) });
 const SPOTS = {
   fairy: [[112, -60, 7], [92, -46, 4.5], [86, 48, 6], [66, 30, 3.5]],
   butterfly: [[146, -70, 5], [150, -50, 4], [118, 82, 5], [106, 96, 4], [96, -60, 8], [80, 44, 7]],
-  angel: []
+  angel: [],
+  dragon: []
 };
 
 // Pre-render one glowing wing to an offscreen sprite (cheap to draw every frame).
@@ -172,7 +187,7 @@ export function wingSprite(style, color, pxPerUnit) {
   g.addColorStop(0, color.core); g.addColorStop(0.35, color.edge); g.addColorStop(0.8, color.main); g.addColorStop(1, color.main + "00");
   x.shadowColor = color.main; x.shadowBlur = 34 * ppu;
   x.fillStyle = g; x.fill(body);
-  x.shadowBlur = 12 * ppu; x.lineWidth = style === "angel" ? 2 : 3.2; x.strokeStyle = color.edge; x.stroke(body);
+  x.shadowBlur = 12 * ppu; x.lineWidth = style === "angel" ? 2 : style === "dragon" ? 2.6 : 3.2; x.strokeStyle = color.edge; x.stroke(body);
   x.shadowBlur = 0; x.globalAlpha = 0.55; x.lineWidth = 1.6; x.strokeStyle = color.core; x.stroke(vp);
   x.fillStyle = color.core;
   for (const [sx, sy, r] of SPOTS[style]) { x.beginPath(); x.arc(sx, sy, r, 0, 7); x.fill(); }

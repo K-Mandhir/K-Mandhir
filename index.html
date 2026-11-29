@@ -1,71 +1,60 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en-IN" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Wingpup · Give your pup wings</title>
-<meta name="description" content="Try glowing fairy wings on your dog in Wing Studio, then shop the Wingpup collar wing projector.">
-<meta name="theme-color" content="#0B1026">
+<title>Wingpup · Light-up wings for every night walk</title>
+<meta name="description" content="Wingpup is a tiny collar light that projects glowing wings on both sides of your dog. Try it on your dog in Wing Studio, then shop in rupees.">
+<meta name="theme-color" content="#0C050E">
 <meta name="color-scheme" content="dark light">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="icons/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Wingpup">
-<meta property="og:title" content="Wingpup · Give your pup wings">
-<meta property="og:description" content="Preview glowing fairy wings on your dog. Upload your pup's photo or pick a breed.">
-<meta property="og:image" content="https://cdn.shopify.com/s/files/1/1015/6317/1096/files/shopify_02_cavapoo_pink_wings_2048.jpg?v=1795122251&width=1200">
-<link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wingpup · Light-up wings for every night walk">
+<meta property="og:description" content="A tiny collar light that projects glowing wings on both sides of your dog. Try it on your dog first.">
+<meta property="og:image" content="https://wingpup.embarko.app/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="media/hero-night.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="data/products.json" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="data/products.json" as="fetch" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Quicksand:wght@600;700&display=swap" media="print" onload="this.media='all'">
+<link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Quicksand:wght@600;700&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="css/app.css">
-<script>
-  try { var t = JSON.parse(localStorage.getItem("wp_theme")); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-</script>
+<script>try { var t = JSON.parse(localStorage.getItem("wp_theme")); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
-<body>
-<div id="splash" aria-hidden="true">
-  <svg class="logo-flutter" width="120" height="120" viewBox="0 0 64 64"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BDEBFF"/><stop offset="1" stop-color="#3FA9FF"/></linearGradient></defs><g class="lw lw-l"><path d="M24 30C17 16 6 12 3 18s3 14 15 16C9 36 6 44 11 47s11-3 15-11z" fill="url(#sg)"/></g><g class="lw lw-r"><path d="M40 30C47 16 58 12 61 18s-3 14-15 16c9 2 12 10 7 13s-11-3-15-11z" fill="url(#sg)"/></g><ellipse cx="32" cy="33" rx="13" ry="12.5" fill="#1C2B5E" stroke="#5CC8FF" stroke-width="1.2"/><ellipse cx="32" cy="38.5" rx="7.2" ry="5.6" fill="#E9EEFF"/><circle cx="27" cy="30.5" r="2" fill="#fff"/><circle cx="37" cy="30.5" r="2" fill="#fff"/><ellipse cx="32" cy="36.4" rx="2.6" ry="1.9" fill="#0B1026"/><path d="M30.2 40.4q1.8 4.6 3.6 0z" fill="#FFC94D"/></svg>
-  <b>Wingpup</b>
-</div>
-<script>
-  // The splash only shows when launched from the Home Screen.
-  if (!(matchMedia("(display-mode: standalone)").matches || navigator.standalone)) document.getElementById("splash").remove();
-</script>
+<body data-view="home" class="over-hero">
+<div id="splash" aria-hidden="true"><img src="media/logo-192.webp" width="140" height="87" alt=""><b>wingpup</b></div>
+<script>if (!(matchMedia("(display-mode: standalone)").matches || navigator.standalone)) document.getElementById("splash").remove();</script>
 
 <a class="skip" href="#views">Skip to content</a>
 
-<header class="appbar">
+<header class="topbar">
   <button class="icon-btn" id="backBtn" type="button" aria-label="Back" hidden></button>
-  <a class="appbar-logo" href="#/" aria-label="Wingpup home">
-    <svg class="logo-flutter" width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BDEBFF"/><stop offset="1" stop-color="#3FA9FF"/></linearGradient></defs><g class="lw lw-l"><path d="M24 30C17 16 6 12 3 18s3 14 15 16C9 36 6 44 11 47s11-3 15-11z" fill="url(#hg)"/></g><g class="lw lw-r"><path d="M40 30C47 16 58 12 61 18s-3 14-15 16c9 2 12 10 7 13s-11-3-15-11z" fill="url(#hg)"/></g><path d="M19 22c-3 2-5 10-2 16 2 3 4 2 5-1l1-12z" fill="#0F1A3D"/><path d="M45 22c3 2 5 10 2 16-2 3-4 2-5-1l-1-12z" fill="#0F1A3D"/><ellipse cx="32" cy="33" rx="13" ry="12.5" fill="#1C2B5E" stroke="#5CC8FF" stroke-width="1.2"/><ellipse cx="32" cy="38.5" rx="7.2" ry="5.6" fill="#E9EEFF"/><circle cx="27" cy="30.5" r="2" fill="#fff"/><circle cx="37" cy="30.5" r="2" fill="#fff"/><ellipse cx="32" cy="36.4" rx="2.6" ry="1.9" fill="#0B1026"/><path d="M30.2 40.4q1.8 4.6 3.6 0z" fill="#FFC94D"/></svg>
-  </a>
-  <h1 class="appbar-title" id="appTitle">Wingpup</h1>
+  <a class="brand" href="#/" aria-label="Wingpup home"><img class="logo-img" src="media/logo-96.webp" srcset="media/logo-96.webp 96w, media/logo-192.webp 192w" sizes="50px" width="50" height="31" alt=""><span class="wordmark">wingpup</span></a>
+  <span class="topbar-title" id="appTitle"></span>
   <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch theme"></button>
 </header>
 
 <main id="views" tabindex="-1">
-  <section class="view" id="v-home" aria-label="Home">
-    <div class="skel skel-hero"></div>
-    <div class="skel skel-line"></div>
-    <div class="skel skel-line short"></div>
-  </section>
+  <section class="view" id="v-home" aria-label="Home"><div class="hero hero-skel"></div></section>
   <section class="view" id="v-studio" aria-label="Wing Studio" hidden></section>
   <section class="view" id="v-shop" aria-label="Shop" hidden></section>
   <section class="view" id="v-product" aria-label="Product" hidden></section>
-  <section class="view" id="v-cart" aria-label="Cart" hidden></section>
+  <section class="view" id="v-bag" aria-label="Bag" hidden></section>
   <section class="view" id="v-more" aria-label="More" hidden></section>
+  <section class="view" id="v-page" aria-label="Page" hidden></section>
 </main>
 
-<nav class="tabbar" id="tabs" aria-label="Main"></nav>
+<nav class="dock" id="tabs" aria-label="Main"></nav>
 
 <div class="install-banner" id="installBanner" role="region" aria-label="Install the app" hidden>
-  <span class="ib-ico" aria-hidden="true"><img src="icons/icon-192.png" width="40" height="40" alt=""></span>
+  <img src="icons/icon-192.png" width="40" height="40" alt="">
   <span><b>Get the Wingpup app</b><small>Full screen, one tap away.</small></span>
   <button class="btn btn-small" type="button" data-install>Install</button>
   <button class="icon-btn" type="button" data-dismiss aria-label="Dismiss">✕</button>
@@ -78,7 +67,6 @@
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <noscript><p style="padding:24px;color:#fff">Wingpup needs JavaScript to run.</p></noscript>
 <script type="module" src="js/app.js"></script>
 </body>

@@ -1,14 +1,14 @@
 {
-  "name": "Wingpup · Give your pup wings",
+  "name": "Wingpup · Light-up wings for every night walk",
   "short_name": "Wingpup",
-  "description": "Try glowing fairy wings on your dog in Wing Studio, then shop Wingpup.",
+  "description": "Light-up wings for every night walk. Try them on your dog, then shop in rupees.",
   "id": "/",
   "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0B1026",
-  "theme_color": "#0B1026",
+  "background_color": "#0C050E",
+  "theme_color": "#0C050E",
   "categories": ["shopping", "lifestyle", "entertainment"],
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
@@ -17,6 +17,6 @@
   ],
   "shortcuts": [
     { "name": "Wing Studio", "url": "./#/studio", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Cart", "url": "./#/cart", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "Bag", "url": "./#/bag", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

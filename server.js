@@ -11,6 +11,7 @@ const PORT = Number(process.env.PORT) || 8080;
 const ROOT = __dirname;
 const DATA_DIR = process.env.DATA_DIR || path.join(ROOT, ".data");
 const WAITLIST = path.join(DATA_DIR, "waitlist.jsonl");
+const MESSAGES = path.join(DATA_DIR, "messages.jsonl");
 const ADMIN_KEY = process.env.ADMIN_KEY || "";
 fs.mkdirSync(DATA_DIR, { recursive: true });
 
@@ -76,8 +77,8 @@ function readBody(req, max = 4096) {
   });
 }
 const clean = (s, n) => String(s || "").replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, n);
-function readWaitlist() {
-  try { return fs.readFileSync(WAITLIST, "utf8").split("\n").filter(Boolean).map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean); }
+function readWaitlist(file = WAITLIST) {
+  try { return fs.readFileSync(file, "utf8").split("\n").filter(Boolean).map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean); }
   catch { return []; }
 }
 
@@ -88,30 +89,48 @@ async function handleWaitlist(req, res) {
   try { data = JSON.parse(await readBody(req)); } catch { return json(res, 400, { ok: false, error: "Bad request" }); }
   if (data.website) return json(res, 200, { ok: true }); // honeypot: bots fill hidden fields
   const name = clean(data.name, 60), email = clean(data.email, 120).toLowerCase(), product = clean(data.product, 80), productLabel = clean(data.productLabel, 120);
+  const phone = clean(data.phone, 16).replace(/[^\d+]/g, "");
+  if (phone && !/^\+91[6-9]\d{9}$/.test(phone)) return json(res, 400, { ok: false, error: "Enter a 10-digit Indian mobile number, or leave it empty." });
   if (!name) return json(res, 400, { ok: false, error: "Please add your name." });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json(res, 400, { ok: false, error: "That email doesn't look right." });
   if (!/^[a-z0-9:_-]{1,80}$/i.test(product)) return json(res, 400, { ok: false, error: "Please pick a product." });
   if (readWaitlist().some(e => e.email === email && e.product === product)) return json(res, 200, { ok: true, already: true });
-  const entry = { id: crypto.randomUUID(), name, email, product, productLabel, createdAt: new Date().toISOString() };
+  const entry = { id: crypto.randomUUID(), name, email, phone, product, productLabel, createdAt: new Date().toISOString() };
   fs.appendFileSync(WAITLIST, JSON.stringify(entry) + "\n");
   return json(res, 201, { ok: true });
 }
 
-function handleExport(req, res, url) {
+async function handleContact(req, res) {
+  const ip = String(req.headers["x-forwarded-for"] || req.socket.remoteAddress || "").split(",")[0].trim();
+  if (limited(ip)) return json(res, 429, { ok: false, error: "Too many tries. Please wait a minute." });
+  let data;
+  try { data = JSON.parse(await readBody(req, 8192)); } catch { return json(res, 400, { ok: false, error: "Bad request" }); }
+  if (data.website) return json(res, 200, { ok: true });
+  const name = clean(data.name, 60), email = clean(data.email, 120).toLowerCase(), message = String(data.message || "").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "").trim().slice(0, 1500);
+  if (!name) return json(res, 400, { ok: false, error: "Please add your name." });
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json(res, 400, { ok: false, error: "That email doesn't look right." });
+  if (message.length < 5) return json(res, 400, { ok: false, error: "Please write a short message." });
+  fs.appendFileSync(MESSAGES, JSON.stringify({ id: crypto.randomUUID(), name, email, message, createdAt: new Date().toISOString() }) + "\n");
+  return json(res, 201, { ok: true });
+}
+
+function handleExport(req, res, url, kind) {
   const key = (String(req.headers.authorization || "").replace(/^Bearer\s+/i, "")) || url.searchParams.get("key") || "";
   const ok = ADMIN_KEY && key.length === ADMIN_KEY.length && crypto.timingSafeEqual(Buffer.from(key), Buffer.from(ADMIN_KEY));
   if (!ok) return send(res, 404, "Not found");
   const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const rows = [["createdAt", "name", "email", "product", "productLabel"].join(",")]
-    .concat(readWaitlist().map(e => [e.createdAt, e.name, e.email, e.product, e.productLabel].map(q).join(",")));
-  send(res, 200, rows.join("\n"), { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": 'attachment; filename="wingpup-waitlist.csv"', "Cache-Control": "no-store" });
+  const cols = kind === "messages" ? ["createdAt", "name", "email", "message"] : ["createdAt", "name", "email", "phone", "product", "productLabel"];
+  const rows = [cols.join(",")].concat(readWaitlist(kind === "messages" ? MESSAGES : WAITLIST).map(e => cols.map(c => q(e[c])).join(",")));
+  send(res, 200, rows.join("\n"), { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="wingpup-${kind}.csv"`, "Cache-Control": "no-store" });
 }
 
 http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, "http://localhost");
     if (url.pathname === "/api/waitlist" && req.method === "POST") return await handleWaitlist(req, res);
-    if (url.pathname === "/api/waitlist.csv" && req.method === "GET") return handleExport(req, res, url);
+    if (url.pathname === "/api/contact" && req.method === "POST") return await handleContact(req, res);
+    if (url.pathname === "/api/waitlist.csv" && req.method === "GET") return handleExport(req, res, url, "waitlist");
+    if (url.pathname === "/api/messages.csv" && req.method === "GET") return handleExport(req, res, url, "messages");
     if (url.pathname === "/api/health") return json(res, 200, { ok: true });
     if (url.pathname.startsWith("/api/")) return json(res, 404, { ok: false, error: "Not found" });
     if (req.method !== "GET" && req.method !== "HEAD") return send(res, 405, "Method not allowed");

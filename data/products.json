@@ -1,92 +1,108 @@
 {
-  "_readme": "Edit this file to change products, prices, colours and copy. No code changes needed. status: available | preorder | coming_soon. shopifyVariantId: the number from Shopify (Products > variant URL), or null if not in your store yet.",
+  "_readme": "Edit this file to change products, prices (in rupees), colours and copy. No code changes needed. status: available | preorder | coming_soon. shopifyVariantId: the number from Shopify admin (product > variant > number at the end of the URL), or null if not sold yet. Bundles add the base product in that quantity; savings come from bundleTiers.",
 
   "store": {
     "name": "Wingpup",
     "shopifyDomain": "wingpup.myshopify.com",
-    "currency": "USD",
+    "currency": "INR",
+    "locale": "en-IN",
     "contactEmail": "wingpup.shop@gmail.com",
-    "instagram": "wingpupus",
-    "appUrl": "wingpup.embarko.app"
+    "appUrl": "wingpup.embarko.app",
+    "socials": {
+      "instagram": "https://www.instagram.com/wingpupus/",
+      "youtube": "https://www.youtube.com/@wingpups",
+      "facebook": "https://www.facebook.com/wingpup.co/"
+    }
   },
 
   "copy": {
-    "pitch": "Glowing fairy wings that follow your pup on every night walk.",
-    "heroTitle": "Give your pup wings",
-    "heroSub": "A tiny collar light that projects a glowing wing on each side of your dog. Try it on your pup first.",
+    "tagline": "light-up wings for every night walk",
+    "heroSub": "A tiny collar light that projects a glowing wing on each side of your dog. Clip it on, press once, walk.",
+    "marquee": ["Wings on both sides", "Fits the collar you already own", "One button", "Brightest at dusk and after dark", "Ships to India", "14-day returns"],
+    "storyTitle": "It gets dark early. Make it the best part of the day.",
+    "storyText": "Evening walks are cold, dark and the same every night. Wingpup puts a pair of glowing wings on the ground beside your pup. Same route, same leash. Suddenly, people stop to look.",
     "howItWorks": [
-      { "icon": "clip",  "title": "Clip it on",       "text": "Loop the soft strap around the collar your dog already wears." },
-      { "icon": "wings", "title": "Choose your wings", "text": "Press the button. Both lenses light up, one wing on each side." },
-      { "icon": "walk",  "title": "Light up walks",    "text": "The wings glow on the ground and follow every step. Best at dusk and after dark." }
+      { "icon": "clip",  "title": "Loop it on",       "text": "Slide the soft strap around your dog's collar and pull it snug." },
+      { "icon": "wings", "title": "Press the button", "text": "Both lenses light up. One wing on each side." },
+      { "icon": "walk",  "title": "Walk",             "text": "The wings glow on the ground and follow every step." }
     ],
-    "checkoutNote": "Secure checkout on Shopify",
+    "compare": [
+      ["Glows after dark", true, true],
+      ["Projects wings on the ground", true, false],
+      ["Wings move as your dog walks", true, false],
+      ["Keeps the collar you already own", true, false]
+    ],
     "disclaimer": "Wingpup is a fun accessory, not a safety light. Keep using reflective gear near roads."
   },
 
-  "hero": {
-    "video": null,
-    "videoNote": "To use your Google Flow video: put a compressed MP4 (under 3 MB, 720p, no sound) in /media and set \"video\": \"media/hero.mp4\".",
-    "poster": "https://cdn.shopify.com/s/files/1/1015/6317/1096/files/shopify_02_cavapoo_pink_wings_2048.jpg?v=1795122251",
-    "posterAlt": "A dog on a snowy street at night with pink fairy wings glowing on the ground beside it"
+  "checkout": {
+    "label": "Secure checkout on Shopify",
+    "taxNote": "Inclusive of all taxes",
+    "currencyNote": "Prices are shown in rupees. Shopify shows your final amount before you pay."
   },
 
   "bundleTiers": [
-    { "minQty": 2, "offEach": 7,  "label": "2-pack", "productIds": ["projector"] },
-    { "minQty": 3, "offEach": 11, "label": "3-pack", "productIds": ["projector"] }
+    { "minQty": 2, "offEach": 600, "label": "Duo",       "productIds": ["wings-pink"] },
+    { "minQty": 3, "offEach": 950, "label": "Pack of 3", "productIds": ["wings-pink"] }
   ],
-  "bundleNote": "Bundle savings are applied automatically at Shopify checkout.",
+  "bundleNote": "Pack savings are applied automatically at Shopify checkout.",
 
   "colors": [
-    { "id": "pink",   "name": "Pink",   "main": "#FF5FAE", "core": "#FFF0F8", "edge": "#FFA6D6" },
-    { "id": "blue",   "name": "Blue",   "main": "#3FA9FF", "core": "#EAF6FF", "edge": "#9AD5FF" },
-    { "id": "purple", "name": "Purple", "main": "#A45CFF", "core": "#F4EBFF", "edge": "#D2ADFF" },
-    { "id": "red",    "name": "Red",    "main": "#FF3B5C", "core": "#FFECEC", "edge": "#FF98A8" }
+    { "id": "pink",   "name": "Pink",   "main": "#FF4FAE", "core": "#FFF0F8", "edge": "#FF9ED4", "mood": "Soft fairy pink" },
+    { "id": "blue",   "name": "Blue",   "main": "#3FA9FF", "core": "#EAF6FF", "edge": "#9AD5FF", "mood": "Icy moonlight blue" },
+    { "id": "purple", "name": "Purple", "main": "#A45CFF", "core": "#F4EBFF", "edge": "#D2ADFF", "mood": "Twilight purple" },
+    { "id": "red",    "name": "Red",    "main": "#FF3B5C", "core": "#FFECEC", "edge": "#FF98A8", "mood": "Bold ember red" }
   ],
 
   "wingStyles": [
     { "id": "fairy",     "name": "Fairy",     "matchesProduct": true },
     { "id": "butterfly", "name": "Butterfly", "matchesProduct": false },
-    { "id": "angel",     "name": "Angel",     "matchesProduct": false }
+    { "id": "angel",     "name": "Angel",     "matchesProduct": false },
+    { "id": "dragon",    "name": "Dragon",    "matchesProduct": false }
   ],
   "styleNote": "Preview only. Wingpup projects the Fairy wing design.",
 
+  "details": {
+    "description": "Loop it on the collar, press the button, and glowing fairy wings light up on the ground on both sides of your dog. The wings move with every step.",
+    "bullets": [
+      "Loops onto the collar your dog already wears",
+      "A lens on each end: one wing on each side",
+      "One button on top to switch it on",
+      "Shows best at dusk and after dark"
+    ],
+    "inTheBox": ["1 × Wingpup Fairy Wing Projector", "1 × Soft strap loop"],
+    "preorderNote": "Pre-order: your Wingpup is reserved when you order. Orders ship in the order they were placed as soon as the new batch arrives, with tracking by email."
+  },
+
   "products": [
     {
-      "id": "projector",
-      "title": "Wingpup Fairy Wing Projector",
-      "short": "Glowing wings for night walks",
-      "price": 44.99,
+      "id": "wings-pink", "type": "wings", "colorId": "pink",
+      "title": "Pink Fairy Wings", "short": "The original glow. Soft pink fairy wings.",
+      "status": "preorder", "price": 3799, "shopifyVariantId": "53356384059672",
       "images": [
-        { "src": "https://cdn.shopify.com/s/files/1/1015/6317/1096/files/shopify_01_cavapoo_product_closeup_2048.jpg?v=1795122251", "alt": "Dog walking in the snow wearing Wingpup with glowing pink fairy wings on the ground" },
         { "src": "https://cdn.shopify.com/s/files/1/1015/6317/1096/files/shopify_02_cavapoo_pink_wings_2048.jpg?v=1795122251", "alt": "Walking a dog on a leash at night with pink fairy wings glowing on both sides" },
+        { "src": "https://cdn.shopify.com/s/files/1/1015/6317/1096/files/shopify_01_cavapoo_product_closeup_2048.jpg?v=1795122251", "alt": "Dog walking in the snow wearing Wingpup with glowing pink fairy wings on the ground" },
         { "src": "https://cdn.shopify.com/s/files/1/1015/6317/1096/files/wingpup-golden-benefits.webp?v=1795579884", "alt": "Golden retriever on a snowy night walk with Wingpup and glowing pink fairy wings" },
         { "src": "https://cdn.shopify.com/s/files/1/1015/6317/1096/files/35ace106-fb10-4574-80be-fa58de4ae914.png?v=1795578800", "alt": "Fluffy black dog sitting on a snowy path wearing Wingpup, pink fairy wings glowing on the ground" },
         { "src": "https://cdn.shopify.com/s/files/1/1015/6317/1096/files/shopify_03_projector_product_detail_2048.jpg?v=1795122250", "alt": "The Wingpup projector with its soft strap loop" }
-      ],
-      "variants": [
-        { "id": "pink",   "colorId": "pink",   "name": "Pink",   "status": "preorder",    "shopifyVariantId": "53356384059672", "price": 44.99 },
-        { "id": "blue",   "colorId": "blue",   "name": "Blue",   "status": "coming_soon", "shopifyVariantId": null, "price": 44.99 },
-        { "id": "purple", "colorId": "purple", "name": "Purple", "status": "coming_soon", "shopifyVariantId": null, "price": 44.99 },
-        { "id": "red",    "colorId": "red",    "name": "Red",    "status": "coming_soon", "shopifyVariantId": null, "price": 44.99 }
-      ],
-      "description": "Loop it on the collar, press the button, and glowing fairy wings light up on the ground on both sides of your dog. The wings move with every step.",
-      "bullets": [
-        "Loops onto the collar your dog already wears",
-        "A lens on each end: one wing on each side",
-        "One button on top to switch it on",
-        "Shows best at dusk and after dark"
-      ],
-      "inTheBox": ["1 × Wingpup Fairy Wing Projector", "1 × Soft strap loop"],
-      "preorderNote": "Pre-order: your Wingpup is reserved when you order. Orders ship in the order they were placed as soon as the new batch arrives, with tracking by email.",
-      "faq": [
-        { "q": "When will my pre-order ship?", "a": "Your Wingpup is reserved the moment you order, and orders ship in reservation order as soon as the new batch arrives. You'll get tracking by email the moment yours is on its way." },
-        { "q": "Will I see the wings in daylight?", "a": "Wingpup is made for dusk and after dark. The darker the ground, the brighter the wings. Snow and wet pavement look especially good." },
-        { "q": "Will it fit my dog's collar?", "a": "The soft strap loops around a regular flat collar. Pull it snug so the light sits on top and both lenses point to the sides." },
-        { "q": "Will my dog mind wearing it?", "a": "It's small and sits on the collar your dog already wears. Let your pup sniff it first, then start with a short walk around the block." },
-        { "q": "Is it a safety light?", "a": "No. It's a fun accessory, not a safety device. Keep using reflective gear near roads." },
-        { "q": "What if it's not right for us?", "a": "You can return it within 14 days of delivery if it's unused and in its original packaging. See Shipping & Returns for details." }
       ]
-    }
+    },
+    { "id": "wings-blue",   "type": "wings", "colorId": "blue",   "title": "Blue Fairy Wings",   "short": "Icy blue, like moonlight on snow.", "status": "coming_soon", "price": 3799, "shopifyVariantId": null, "images": [] },
+    { "id": "wings-purple", "type": "wings", "colorId": "purple", "title": "Purple Fairy Wings", "short": "Twilight purple for after-dark walks.", "status": "coming_soon", "price": 3799, "shopifyVariantId": null, "images": [] },
+    { "id": "wings-red",    "type": "wings", "colorId": "red",    "title": "Red Fairy Wings",    "short": "A bold ember glow.", "status": "coming_soon", "price": 3799, "shopifyVariantId": null, "images": [] },
+    { "id": "duo-pink",  "type": "bundle", "colorId": "pink", "title": "Gift Duo · Pink ×2",  "short": "One to keep, one to gift.", "bundleOf": { "productId": "wings-pink", "qty": 2 } },
+    { "id": "trio-pink", "type": "bundle", "colorId": "pink", "title": "Pack of 3 · Pink ×3", "short": "For the whole pack.",       "bundleOf": { "productId": "wings-pink", "qty": 3 } }
+  ],
+
+  "faq": [
+    { "q": "When will my pre-order ship?", "a": "Your Wingpup is reserved the moment you order, and orders ship in reservation order as soon as the new batch arrives. You'll get tracking by email the moment yours is on its way." },
+    { "q": "Do you ship to India?", "a": "Yes. Shipping costs, if any, are shown at checkout before you pay. Import duties or taxes may apply depending on where you are." },
+    { "q": "Will I see the wings in daylight?", "a": "Wingpup is made for dusk and after dark. The darker the ground, the brighter the wings." },
+    { "q": "Will it fit my dog's collar?", "a": "The soft strap loops around a regular flat collar. Pull it snug so the light sits on top and both lenses point to the sides." },
+    { "q": "Will my dog mind wearing it?", "a": "It's small and sits on the collar your dog already wears. Let your pup sniff it first, then start with a short walk around the block." },
+    { "q": "Is it a safety light?", "a": "No. It's a fun accessory, not a safety device. Keep using reflective gear near roads." },
+    { "q": "When are Blue, Purple and Red coming?", "a": "Soon. Tap Notify me on any colour and we'll tell you the moment it's ready." },
+    { "q": "What if it's not right for us?", "a": "You can return it within 14 days of delivery if it's unused and in its original packaging. See Shipping & returns for details." }
   ],
 
   "policies": {
@@ -104,6 +120,23 @@
       ["Cancelling a pre-order", "You can cancel your pre-order for a full refund any time before it ships. Just email us with your order number."],
       ["Refunds", "Once we receive and check your return, we'll refund your original payment method within 5–10 business days."]
     ],
-    "privacy": "Your dog photos never leave your phone: Wing Studio runs entirely in your browser. Your cart, theme and studio settings are saved only on this device. If you join a waitlist, we store your name, email and the product you picked, only to tell you when it's available. Checkout happens on Shopify under Wingpup's privacy policy."
+    "privacy": "Your dog photos never leave your phone: Wing Studio runs entirely in your browser. Your bag, theme and studio settings are saved only on this device. If you join a waitlist or send a message, we store what you typed (name, email, optional WhatsApp number, and your message or chosen product) only to reply or tell you when it's available. Checkout happens on Shopify under Wingpup's privacy policy."
+  },
+
+  "about": [
+    "Wingpup started with one question on a dark winter walk: what if the walk itself could glow?",
+    "Wingpup is a tiny dual-lens light that loops onto your dog's collar and projects a glowing wing on each side, right on the ground. It moves with your pup, and it turns an ordinary evening walk into the moment people stop and smile.",
+    "We're a small, independent brand. Pink is our first colour, with Blue, Purple and Red on the way."
+  ],
+
+  "built": {
+    "title": "How I built this",
+    "intro": "I'm Mandhir, a 21-year-old student from Ludhiana. I run a small AI video agency and I'm building Wingpup, a light that gives dogs glowing wings on night walks.",
+    "steps": [
+      ["The idea", "Customers kept asking one thing: what would it look like on my dog? A product page can't answer that, so I built an app that can."],
+      ["Built with AI", "I designed and built the whole app with AI: the Wing Studio that draws glowing wings on any dog photo, the shop, the bag and the waitlist. Your photo never leaves your phone."],
+      ["Deployed on Embarko", "I pasted the Embarko prompt into my AI, and the app went live at wingpup.embarko.app with no servers to set up and no config. Embarko also stores the waitlist."],
+      ["What's next", "The waitlist tells me which colour people want most, so I know what to launch next."]
+    ]
   }
 }

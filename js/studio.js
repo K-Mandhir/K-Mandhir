@@ -1,5 +1,5 @@
 // Wing Studio: preview glowing wings on an illustrated breed or your own photo. Runs fully in the browser.
-import { BREEDS, dogSVG, svgURL, wingSprite, SCENES, sceneLayer, sceneFX, logoSVG, glowDot } from "./art.js";
+import { BREEDS, dogSVG, svgURL, wingSprite, SCENES, sceneLayer, sceneFX, glowDot } from "./art.js";
 
 const GAP = 62;            // distance from pair centre to each wing root (units)
 const FLAT = 0.56;         // ground projection squash
@@ -10,7 +10,6 @@ export function mountStudio(root, app) {
   const { cfg, store, haptic, toast } = app;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const colors = cfg.colors, styles = cfg.wingStyles;
-  const projector = cfg.products.find(p => p.id === "projector") || cfg.products[0];
 
   const saved = store.get("studio", {});
   const S = {
@@ -26,7 +25,7 @@ export function mountStudio(root, app) {
   const color = () => colors.find(c => c.id === S.color) || colors[0];
   const style = () => styles.find(s => s.id === S.style) || styles[0];
   const breed = () => BREEDS.find(b => b.id === S.breed) || BREEDS[0];
-  const variant = () => projector.variants.find(v => v.colorId === S.color);
+  const variant = () => app.productForColor(S.color);
 
   /* ---------- markup ---------- */
   root.innerHTML = `
@@ -56,13 +55,13 @@ export function mountStudio(root, app) {
 
     <div class="seg-panel" id="sp-Wings" role="tabpanel" aria-labelledby="st-Wings" hidden>
       <p class="ctl-title">Style</p>
-      <div class="grid3" id="styleList" role="radiogroup" aria-label="Wing style">
+      <div class="grid4" id="styleList" role="radiogroup" aria-label="Wing style">
         ${styles.map(s => `<button type="button" role="radio" class="opt" data-style="${s.id}" aria-checked="false"><canvas width="96" height="56" data-prev="${s.id}" aria-hidden="true"></canvas><span>${s.name}</span></button>`).join("")}
       </div>
       <p class="ctl-title">Colour</p>
       <div class="grid4" id="colorList" role="radiogroup" aria-label="Wing colour">
         ${colors.map(c => {
-          const v = projector.variants.find(x => x.colorId === c.id);
+          const v = app.productForColor(c.id);
           const soon = !v || v.status === "coming_soon";
           return `<button type="button" role="radio" class="opt swatch" data-color="${c.id}" aria-checked="false" style="--c:${c.main}"><i aria-hidden="true"></i><span>${c.name}</span>${soon ? `<small class="soon">Soon</small>` : ""}</button>`;
         }).join("")}
@@ -165,16 +164,16 @@ export function mountStudio(root, app) {
     $("#stgTag").textContent = `${S.mode === "photo" ? (app.profile?.name || "Your pup") : breed().name} · ${c.name} ${st.name}`;
     $("#styleNote").textContent = st.matchesProduct ? "" : cfg.styleNote;
     const gw = $("#getWings");
-    if (v && v.status !== "coming_soon") gw.innerHTML = `Get these wings · ${app.money(v.price)}`;
-    else gw.innerHTML = `Notify me · ${c.name}`;
+    if (v && v.status !== "coming_soon") gw.textContent = `Get these wings · ${app.money(v.price)}`;
+    else gw.textContent = `Notify me · ${c.name}`;
     cv.setAttribute("aria-label", `${$("#stgTag").textContent} wings in the ${SCENES.find(s => s.id === S.scene).name} scene. Drag to move, pinch to resize and rotate. Arrow keys move them.`);
   }
 
   $("#getWings").addEventListener("click", () => {
     haptic(15);
     const v = variant();
-    if (v && v.status !== "coming_soon") app.addToCart(projector.id, v.id, 1, $("#getWings"));
-    else app.openWaitlist(projector.id, v ? v.id : S.color);
+    if (v && v.status !== "coming_soon") app.addToCart(v.id, 1, $("#getWings"));
+    else app.openWaitlist(v ? v.id : null);
   });
 
   /* ---------- hint ---------- */
@@ -320,11 +319,11 @@ export function mountStudio(root, app) {
     if (!img.complete || !img.naturalWidth) return;
     c.drawImage(img, D.x, D.y, D.w, D.h);
     const p = D.pod;
-    c.lineWidth = p.h * .5; c.strokeStyle = "#0B1026";
+    c.lineWidth = p.h * .5; c.strokeStyle = "#160818";
     c.beginPath(); c.ellipse(p.x, p.y, p.cw / 2, p.h * .55, 0, 0, Math.PI); c.stroke();
     const r = p.h / 2;
     c.beginPath(); c.roundRect ? c.roundRect(p.x - p.w / 2, p.y - r + p.h * .3, p.w, p.h, r) : c.rect(p.x - p.w / 2, p.y - r + p.h * .3, p.w, p.h);
-    c.fillStyle = "#1C2B5E"; c.fill();
+    c.fillStyle = "#2A1230"; c.fill();
     for (const s of [-1, 1]) { const sz = r * 3; c.drawImage(glowDot(col.main), p.x + s * p.w * .25 - sz / 2, p.y + p.h * .3 - sz / 2, sz, sz); }
   }
 
@@ -364,10 +363,10 @@ export function mountStudio(root, app) {
   async function exportCard() {
     const btn = $("#saveCard"); btn.disabled = true; btn.classList.add("busy");
     try {
-      try { await Promise.all([document.fonts.load("700 64px Quicksand"), document.fonts.load("500 36px 'DM Sans'")]); } catch {}
+      try { await Promise.all([document.fonts.load("700 64px Quicksand"), document.fonts.load("700 36px Manrope")]); } catch {}
       const CW = 1080, CH = 1920, c = document.createElement("canvas"); c.width = CW; c.height = CH;
       const x = c.getContext("2d"), col = color();
-      const bg = x.createLinearGradient(0, 0, 0, CH); bg.addColorStop(0, "#0B1026"); bg.addColorStop(1, "#1A1450");
+      const bg = x.createLinearGradient(0, 0, 0, CH); bg.addColorStop(0, "#0C050E"); bg.addColorStop(1, "#2A0F30");
       x.fillStyle = bg; x.fillRect(0, 0, CW, CH);
       let s = 3; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
       x.fillStyle = "#fff"; for (let i = 0; i < 120; i++) { x.globalAlpha = .2 + r() * .6; x.beginPath(); x.arc(r() * CW, r() * CH, r() * 2 + .5, 0, 7); x.fill(); }
@@ -375,10 +374,11 @@ export function mountStudio(root, app) {
       const halo = x.createRadialGradient(CW / 2, 870, 100, CW / 2, 870, 760); halo.addColorStop(0, col.main + "55"); halo.addColorStop(1, col.main + "00");
       x.fillStyle = halo; x.fillRect(0, 0, CW, CH);
       // header
-      const logo = await loadImg(svgURL(logoSVG({ size: 128 }).replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"')));
-      x.font = "700 68px Quicksand, 'DM Sans', sans-serif"; x.textBaseline = "middle";
-      const tw = x.measureText("Wingpup").width, lx = (CW - (128 + 20 + tw)) / 2;
-      x.drawImage(logo, lx, 92, 128, 128); x.fillStyle = "#fff"; x.fillText("Wingpup", lx + 148, 160);
+      const logo = await loadImg("media/logo-192.png");
+      const lh = 104, lw = lh * logo.width / logo.height;
+      x.font = "700 76px Quicksand, Manrope, sans-serif"; x.textBaseline = "middle";
+      const tw = x.measureText("wingpup").width, lx = (CW - (lw + 22 + tw)) / 2;
+      x.drawImage(logo, lx, 108, lw, lh); x.fillStyle = "#fff"; x.fillText("wingpup", lx + lw + 22, 162);
       // framed preview (4:5)
       const fx = 60, fy = 270, fw = 960, fh = 1200;
       x.save(); roundRect(x, fx, fy, fw, fh, 56); x.clip();
@@ -386,15 +386,15 @@ export function mountStudio(root, app) {
       x.save(); x.shadowColor = col.main; x.shadowBlur = 40; x.lineWidth = 6; x.strokeStyle = col.edge; roundRect(x, fx, fy, fw, fh, 56); x.stroke(); x.restore();
       // caption
       const who = S.mode === "photo" ? (app.profile?.name ? `${app.profile.name} got wings` : "My pup got wings") : `My ${breed().name} got wings`;
-      x.textAlign = "center"; x.fillStyle = "#fff"; x.font = "700 70px Quicksand, 'DM Sans', sans-serif";
+      x.textAlign = "center"; x.fillStyle = "#fff"; x.font = "700 70px Quicksand, Manrope, sans-serif";
       fitText(x, who + " ✨", CW / 2, 1600, 960);
-      x.fillStyle = "#C9D1F5"; x.font = "500 40px 'DM Sans', sans-serif";
+      x.fillStyle = "#E9CFE0"; x.font = "500 40px Manrope, sans-serif";
       x.fillText(`${col.name} ${style().name} wings`, CW / 2, 1688);
       // footer pill
-      const label = `Made at ${cfg.store.appUrl}`; x.font = "700 38px 'DM Sans', sans-serif";
+      const label = `Made at ${cfg.store.appUrl}`; x.font = "700 38px Manrope, sans-serif";
       const pw = x.measureText(label).width + 90;
-      x.fillStyle = "#FFC94D"; roundRect(x, (CW - pw) / 2, 1770, pw, 84, 42); x.fill();
-      x.fillStyle = "#0B1026"; x.fillText(label, CW / 2, 1813);
+      x.fillStyle = "#FF4FAE"; roundRect(x, (CW - pw) / 2, 1770, pw, 84, 42); x.fill();
+      x.fillStyle = "#fff"; x.fillText(label, CW / 2, 1813);
       const blob = await new Promise(res => c.toBlob(res, "image/png"));
       if (!blob) throw new Error("export failed");
       app.showCard(blob, `wingpup-glow-card.png`);
@@ -405,7 +405,7 @@ export function mountStudio(root, app) {
   }
   $("#saveCard").addEventListener("click", () => { haptic(); exportCard(); });
 
-  function fitText(x, txt, cx, y, maxW) { let size = 70; while (x.measureText(txt).width > maxW && size > 40) { size -= 4; x.font = `700 ${size}px Quicksand, 'DM Sans', sans-serif`; } x.fillText(txt, cx, y); }
+  function fitText(x, txt, cx, y, maxW) { let size = 70; while (x.measureText(txt).width > maxW && size > 40) { size -= 4; x.font = `700 ${size}px Quicksand, Manrope, sans-serif`; } x.fillText(txt, cx, y); }
   function roundRect(x, X, Y, w, h, rr) { x.beginPath(); x.moveTo(X + rr, Y); x.arcTo(X + w, Y, X + w, Y + h, rr); x.arcTo(X + w, Y + h, X, Y + h, rr); x.arcTo(X, Y + h, X, Y, rr); x.arcTo(X, Y, X + w, Y, rr); x.closePath(); }
   function loadImg(src) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
 

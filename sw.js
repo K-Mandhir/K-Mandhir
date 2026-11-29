@@ -1,6 +1,6 @@
 // Wingpup service worker: app shell offline, fresh product data, cached product photos.
-const V = "wingpup-v2";
-const SHELL = ["./", "index.html", "css/app.css", "js/app.js", "js/art.js", "js/studio.js", "data/products.json", "manifest.webmanifest", "icons/icon-192.png", "icons/favicon.svg"];
+const V = "wingpup-v3";
+const SHELL = ["./", "index.html", "css/app.css", "js/app.js", "js/art.js", "js/studio.js", "data/products.json", "manifest.webmanifest", "icons/icon-192.png", "icons/favicon-48.png", "media/hero-night.webp", "media/logo-96.webp", "media/logo-192.webp", "media/logo-192.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== V + "-img").map(k => caches.delete(k)))).then(() => self.clients.claim()));
