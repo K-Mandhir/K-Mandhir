@@ -38,7 +38,7 @@
   "checkout": {
     "label": "Secure checkout on Shopify",
     "taxNote": "Inclusive of all taxes",
-    "currencyNote": "Prices are shown in rupees. Shopify shows your final amount before you pay."
+    "currencyNote": "Prices are shown in rupees. Shopify shows your final amount before even you pay."
   },
 
   "bundleTiers": [
